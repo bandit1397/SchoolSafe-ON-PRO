@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2342">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="학교안심ON PRO">
+<title>학교안심ON PRO</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="appbar">
+    <button class="back" id="backBtn" aria-label="뒤로">‹</button>
+    <h1 id="pageTitle">학교안심ON PRO</h1>
+    <button class="icon-btn" id="settingsBtn" aria-label="설정">⚙️</button>
+  </header>
+  <div id="alertBanner"></div>
+  <main id="view"></main>
+  <nav class="tabbar" id="tabbar">
+    <a href="#/" data-tab="home"><b>🏠</b>홈</a>
+    <a href="#/patrol" data-tab="patrol"><b>📍</b>순찰</a>
+    <a href="#/manual" data-tab="manual"><b>📘</b>매뉴얼</a>
+    <a href="#/log" data-tab="log"><b>🎙️</b>일지</a>
+    <a href="#/stats" data-tab="stats"><b>📊</b>통계</a>
+  </nav>
+</div>
+<div id="sheetRoot"></div>
+<div class="toast" id="toast"></div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script src="js/core.js"></script>
+<script src="js/content.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/pages/home.js"></script>
+<script src="js/pages/alert.js"></script>
+<script src="js/pages/patrol.js"></script>
+<script src="js/pages/manual.js"></script>
+<script src="js/pages/firstaid.js"></script>
+<script src="js/pages/hazard.js"></script>
+<script src="js/pages/log.js"></script>
+<script src="js/pages/visit.js"></script>
+<script src="js/pages/handover.js"></script>
+<script src="js/pages/stats.js"></script>
+<script src="js/pages/settings.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학교안심ON PRO · 화면 시안</title>
+<style>
+  :root{
+    --navy:#0f2342; --navy2:#1b3660; --bg:#eef2f7; --card:#fff; --line:#e3e8ef;
+    --text:#1a2333; --sub:#6b7686; --red:#e5383b; --orange:#f59e0b; --green:#16a34a; --blue:#2563eb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:linear-gradient(135deg,#dfe7f2,#f4f6fa);color:var(--text);min-height:100vh}
+  header.top{padding:28px 40px 8px}
+  header.top h1{font-size:26px;color:var(--navy)}
+  header.top p{color:var(--sub);margin-top:6px;font-size:14px}
+  .badge-draft{display:inline-block;background:#fff3cd;color:#8a5a00;border:1px solid #f3d27a;font-size:12px;padding:2px 8px;border-radius:20px;margin-left:8px;vertical-align:middle}
+  .wrap{display:flex;gap:40px;padding:20px 40px 50px;align-items:flex-start;flex-wrap:wrap}
+
+  /* phone */
+  .phone{width:390px;height:800px;background:#111;border-radius:46px;padding:12px;box-shadow:0 30px 60px rgba(15,35,66,.25);flex-shrink:0;position:sticky;top:20px}
+  .screen{width:100%;height:100%;background:var(--bg);border-radius:36px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+  .status{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:12px;font-weight:600;background:var(--navy);color:#fff}
+  .appbar{background:var(--navy);color:#fff;padding:10px 18px 14px;display:flex;align-items:center;gap:10px}
+  .appbar .back{cursor:pointer;font-size:20px;opacity:.85;display:none}
+  .appbar h2{font-size:17px;flex:1}
+  .appbar .who{font-size:11px;opacity:.75;text-align:right;line-height:1.3}
+  .body{flex:1;overflow-y:auto;padding:14px 14px 20px}
+  .body::-webkit-scrollbar{width:0}
+  .tabbar{height:62px;background:#fff;border-top:1px solid var(--line);display:flex}
+  .tabbar div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;color:var(--sub);cursor:pointer;gap:2px}
+  .tabbar div b{font-size:19px;font-weight:400}
+  .tabbar div.on{color:var(--navy);font-weight:700}
+  .page{display:none}.page.on{display:block}
+
+  .card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .card h3{font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+  .card h3 small{font-weight:400;color:var(--sub);font-size:11px}
+  .sos{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border-radius:18px;padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer;margin-bottom:12px;box-shadow:0 8px 18px rgba(229,56,59,.35)}
+  .sos .ic{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:26px}
+  .sos b{font-size:17px;display:block}.sos span{font-size:12px;opacity:.9}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .kpi{background:#f6f8fb;border-radius:12px;padding:10px;text-align:center}
+  .kpi .n{font-size:20px;font-weight:800;color:var(--navy)}
+  .kpi .l{font-size:10.5px;color:var(--sub);margin-top:2px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .mod{background:#fff;border-radius:14px;padding:10px 4px;text-align:center;cursor:pointer;font-size:11px;font-weight:600;border:1px solid var(--line);transition:.15s}
+  .mod:hover{border-color:var(--navy);transform:translateY(-2px)}
+  .mod i{display:block;font-style:normal;font-size:22px;margin-bottom:4px}
+  .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .row:last-child{border-bottom:none}
+  .row .m{flex:1}.row .m small{display:block;color:var(--sub);font-size:11px;margin-top:2px}
+  .tag{font-size:10.5px;padding:3px 8px;border-radius:20px;font-weight:700;white-space:nowrap}
+  .t-red{background:#fde8e8;color:#c81e1e}.t-org{background:#fef3c7;color:#92400e}.t-grn{background:#dcfce7;color:#166534}.t-blu{background:#dbeafe;color:#1e40af}.t-gry{background:#eef0f3;color:#555}
+  .btn{display:block;width:100%;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+  .b-navy{background:var(--navy);color:#fff}.b-red{background:var(--red);color:#fff}.b-line{background:#fff;border:1px solid var(--line);color:var(--text)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 11px;font-size:12px;cursor:pointer}
+  .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .steps{counter-reset:s}
+  .step{display:flex;gap:10px;padding:9px 0;font-size:13px;line-height:1.45;border-bottom:1px dashed var(--line)}
+  .step:last-child{border:none}
+  .step .no{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .step.done .no{background:var(--green)}
+  .step.done .tx{color:var(--sub);text-decoration:line-through}
+  .step input{margin-left:auto;width:18px;height:18px;accent-color:var(--green)}
+  .progress{height:8px;background:#e7ebf1;border-radius:6px;overflow:hidden;margin:6px 0 2px}
+  .progress div{height:100%;background:var(--green)}
+  .photo{width:52px;height:52px;border-radius:10px;background:repeating-linear-gradient(45deg,#d7dde6,#d7dde6 6px,#e6ebf1 6px,#e6ebf1 12px);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .mic{width:86px;height:86px;border-radius:50%;background:var(--red);color:#fff;font-size:36px;display:flex;align-items:center;justify-content:center;margin:6px auto 10px;box-shadow:0 0 0 10px rgba(229,56,59,.15),0 0 0 20px rgba(229,56,59,.07);cursor:pointer}
+  .quote{background:#f6f8fb;border-left:3px solid var(--navy);padding:10px;border-radius:8px;font-size:12.5px;line-height:1.55;color:#334}
+  table.w5{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.w5 td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.w5 td:first-child{width:62px;color:var(--sub);font-weight:700}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:10px}
+  .bars div{flex:1;background:var(--navy2);border-radius:6px 6px 0 0;position:relative}
+  .bars div span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--sub)}
+  .bars div em{position:absolute;top:-16px;left:0;right:0;text-align:center;font-size:10px;font-style:normal;font-weight:700}
+  .hbar{display:flex;align-items:center;gap:8px;font-size:12px;margin:7px 0}
+  .hbar .lb{width:70px;color:var(--sub)}.hbar .tr{flex:1;height:10px;background:#eef1f5;border-radius:6px;overflow:hidden}.hbar .tr div{height:100%;background:var(--orange)}
+  .qr{width:170px;height:170px;margin:10px auto;border:3px solid var(--navy);border-radius:16px;position:relative;background:#0b1a33}
+  .qr:after{content:"";position:absolute;left:10px;right:10px;top:50%;height:2px;background:#4ade80;box-shadow:0 0 10px #4ade80;animation:scan 1.8s infinite ease-in-out}
+  @keyframes scan{0%,100%{top:15%}50%{top:85%}}
+  .call{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px;font-size:12.5px;line-height:1.6}
+  .toast{position:absolute;left:20px;right:20px;bottom:80px;background:#0f2342ee;color:#fff;padding:12px 14px;border-radius:12px;font-size:13px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+  .toast.on{opacity:1;transform:none}
+
+  /* side panel */
+  .side{flex:1;min-width:380px;max-width:760px}
+  .side .box{background:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px;box-shadow:0 2px 10px rgba(15,35,66,.06)}
+  .side h2{font-size:18px;color:var(--navy);margin-bottom:12px}
+  .side h4{font-size:15px;margin:2px 0 6px}
+  .side p,.side li{font-size:14px;line-height:1.7;color:#3b4555}
+  .side ul{padding-left:18px}
+  .mods{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .mods div{border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;transition:.15s}
+  .mods div:hover,.mods div.on{border-color:var(--navy);background:#f5f8fc}
+  .mods b{font-size:14px;display:block;margin-bottom:3px}
+  .mods span{font-size:12.5px;color:var(--sub);line-height:1.5}
+  .phase{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .phase:last-child{border:none}
+  .phase .d{width:56px;font-weight:700;color:var(--navy)}
+  .note{font-size:12.5px;color:#8a5a00;background:#fffaeb;border:1px solid #f6e2a6;border-radius:10px;padding:10px 12px;line-height:1.6}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>🛡️ 학교안심ON PRO <span class="badge-draft">화면 시안 · 가상 데이터</span></h1>
+  <p>학교보안관 통합 안전관리 웹앱 — 예방 · 대응 · 기록을 한 곳에서. 왼쪽 휴대폰 화면을 직접 눌러보세요.</p>
+</header>
+
+<div class="wrap">
+  <!-- ================= PHONE ================= -->
+  <div class="phone"><div class="screen">
+    <div class="status"><span>08:42</span><span>●●● LTE 🔋</span></div>
+    <div class="appbar">
+      <span class="back" id="back" onclick="go('home')">‹</span>
+      <h2 id="title">학교안심ON PRO</h2>
+      <div class="who" id="who">가온초등학교<br>보안관 김OO · 주간</div>
+    </div>
+    <div class="body" id="body">
+
+      <!-- HOME -->
+      <section class="page on" id="p-home">
+        <div class="sos" onclick="go('alert')">
+          <div class="ic">🚨</div>
+          <div><b>긴급 위기 알림</b><span>길게 눌러 즉시 전파 · 교장/교감/행정실/112</span></div>
+        </div>
+        <div class="card">
+          <h3>오늘 근무 현황 <small>12월 15일(화)</small></h3>
+          <div class="kpis">
+            <div class="kpi"><div class="n">3/6</div><div class="l">순찰 완료</div></div>
+            <div class="kpi"><div class="n" style="color:var(--red)">2</div><div class="l">미조치 위험</div></div>
+            <div class="kpi"><div class="n">4</div><div class="l">방문객</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>업무 메뉴</h3>
+          <div class="grid">
+            <div class="mod" onclick="go('patrol')"><i>📍</i>스마트순찰</div>
+            <div class="mod" onclick="go('manual')"><i>📘</i>대응매뉴얼</div>
+            <div class="mod" onclick="go('first')"><i>🚑</i>응급대응</div>
+            <div class="mod" onclick="go('hazard')"><i>⚠️</i>위험시설</div>
+            <div class="mod" onclick="go('log')"><i>🎙️</i>AI근무일지</div>
+            <div class="mod" onclick="go('visit')"><i>🪪</i>방문객</div>
+            <div class="mod" onclick="go('handover')"><i>🔁</i>인수인계</div>
+            <div class="mod" onclick="go('stats')"><i>📊</i>안전통계</div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>지금 할 일 <small>시간표 기반 자동 안내</small></h3>
+          <div class="row"><span class="tag t-red">08:50</span><div class="m">정문 등교 지도 종료 · 정문 시정<small>등교 마감 후 출입 통제 전환</small></div></div>
+          <div class="row"><span class="tag t-org">10:00</span><div class="m">2차 순찰 (후문·체육관·급식실)<small>3개 지점 미점검</small></div></div>
+          <div class="row"><span class="tag t-blu">진행중</span><div class="m">후문 펜스 파손 — 시설담당 조치 대기<small>12/13 접수 · 2일 경과</small></div></div>
+        </div>
+      </section>
+
+      <!-- ALERT -->
+      <section class="page" id="p-alert">
+        <div class="card"><h3>상황 선택</h3>
+          <div class="chips" id="alertChips">
+            <span class="chip on">외부인 침입</span><span class="chip">학생 실종</span><span class="chip">화재</span>
+            <span class="chip">지진</span><span class="chip">폭력 발생</span><span class="chip">응급환자</span><span class="chip">위험물</span>
+          </div>
+          <h3>발생 위치</h3>
+          <div class="chips"><span class="chip on">본관 1층</span><span class="chip">운동장</span><span class="chip">후문</span><span class="chip">체육관</span><span class="chip">📍 GPS 자동</span></div>
+          <h3>전파 대상</h3>
+          <div class="row"><div class="m">교장 · 교감</div><input type="checkbox" checked></div>
+          <div class="row"><div class="m">행정실 · 보건교사</div><input type="checkbox" checked></div>
+          <div class="row"><div class="m">전체 교직원 (교실 대피/봉쇄 안내)</div><input type="checkbox" checked></div>
+          <div class="row"><div class="m">112 / 119 신고 문구 자동 생성</div><input type="checkbox" checked></div>
+        </div>
+        <button class="btn b-red" onclick="toast('🚨 [가상] 12명에게 위기 알림 전송됨 · 수신확인 대기 중')">위기 알림 전송</button>
+        <p style="font-size:11px;color:var(--sub);text-align:center;margin-top:8px">※ 기존 학교안심ON 기능 통합</p>
+      </section>
+
+      <!-- PATROL -->
+      <section class="page" id="p-patrol">
+        <div class="card" style="text-align:center">
+          <h3 style="justify-content:center">순찰 지점 QR 스캔</h3>
+          <div class="qr"></div>
+          <button class="btn b-navy" onclick="toast('✅ [체육관 뒤편] 10:04 순찰 기록 완료')">스캔 시뮬레이션</button>
+        </div>
+        <div class="card">
+          <h3>오늘 2차 순찰 <small>3 / 6 완료</small></h3>
+          <div class="progress"><div style="width:50%"></div></div>
+          <div class="row"><span class="tag t-grn">완료</span><div class="m">정문·경비실<small>09:58 · 이상없음</small></div></div>
+          <div class="row"><span class="tag t-grn">완료</span><div class="m">본관 1층 중앙현관<small>10:01 · 이상없음</small></div></div>
+          <div class="row"><span class="tag t-org">이상</span><div class="m">본관 뒤 화단<small>10:03 · 담배꽁초 다수 📷 1</small></div></div>
+          <div class="row"><span class="tag t-gry">대기</span><div class="m">체육관 뒤편 (사각지대)</div></div>
+          <div class="row"><span class="tag t-gry">대기</span><div class="m">후문 · 펜스</div></div>
+          <div class="row"><span class="tag t-gry">대기</span><div class="m">급식실 가스 차단기</div></div>
+        </div>
+      </section>
+
+      <!-- MANUAL -->
+      <section class="page" id="p-manual">
+        <div class="chips">
+          <span class="chip on">외부인 침입</span><span class="chip">학생 실종</span><span class="chip">학교폭력</span>
+          <span class="chip">화재</span><span class="chip">지진</span><span class="chip">위험물</span><span class="chip">아동학대 의심</span><span class="chip">음주·난동</span>
+        </div>
+        <div class="card">
+          <h3>외부인 무단침입 대응 <small>체크하며 진행</small></h3>
+          <div class="steps" id="steps">
+            <div class="step"><span class="no">1</span><span class="tx">침착하게 접근, <b>방문 목적·신분 확인</b> (거리 유지, 혼자 대치 금지)</span><input type="checkbox"></div>
+            <div class="step"><span class="no">2</span><span class="tx">미등록 시 <b>정문 방문객 등록</b>으로 안내 · 거부 시 퇴거 요청</span><input type="checkbox"></div>
+            <div class="step"><span class="no">3</span><span class="tx">흉기·위협 행동 → <b>즉시 112 신고 + 위기알림</b> 전파</span><input type="checkbox"></div>
+            <div class="step"><span class="no">4</span><span class="tx">학생 접근 차단 · 해당 구역 교실 <b>출입문 잠금</b> 요청</span><input type="checkbox"></div>
+            <div class="step"><span class="no">5</span><span class="tx">인상착의·이동방향 기록, 경찰 도착 시 인계</span><input type="checkbox"></div>
+            <div class="step"><span class="no">6</span><span class="tx">상황 종료 보고 → <b>근무일지 자동 기록</b></span><input type="checkbox"></div>
+          </div>
+        </div>
+        <div class="card"><h3>📞 바로 연락</h3>
+          <div class="row"><div class="m">112 / 관할 지구대</div><span class="tag t-red">전화</span></div>
+          <div class="row"><div class="m">교감 (안전책임)</div><span class="tag t-blu">전화</span></div>
+        </div>
+      </section>
+
+      <!-- FIRST AID -->
+      <section class="page" id="p-first">
+        <div class="chips"><span class="chip on">의식 없음</span><span class="chip">기도폐쇄</span><span class="chip">경련</span><span class="chip">출혈</span><span class="chip">골절</span><span class="chip">알레르기</span></div>
+        <div class="card"><h3>의식·호흡 없음 (심정지 의심)</h3>
+          <div class="step"><span class="no">1</span><span class="tx">어깨 두드리며 반응 확인</span></div>
+          <div class="step"><span class="no">2</span><span class="tx"><b>119 신고</b> + 주변인에게 AED 요청</span></div>
+          <div class="step"><span class="no">3</span><span class="tx">가슴압박 <b>분당 100~120회</b>, 5cm 깊이</span></div>
+          <div class="step"><span class="no">4</span><span class="tx">AED 도착 즉시 음성 안내에 따라 사용</span></div>
+          <button class="btn b-line" style="margin-top:8px" onclick="toast('🔊 [가상] 압박 박자 메트로놈 재생 (110bpm)')">🔊 가슴압박 박자 듣기</button>
+        </div>
+        <div class="card"><h3>🫀 가장 가까운 AED</h3>
+          <div class="row"><div class="m">본관 1층 보건실 앞<small>현 위치에서 약 40m</small></div><span class="tag t-grn">점검 12/01</span></div>
+          <div class="row"><div class="m">체육관 입구<small>약 120m</small></div><span class="tag t-grn">점검 12/01</span></div>
+        </div>
+        <div class="card"><h3>📞 119 신고 시 전달할 말</h3>
+          <div class="call">"<b>가온초등학교</b>(OO구 OO로 12) <b>체육관</b>입니다. <b>초등학생 1명</b>이 쓰러져 <b>의식과 호흡이 없습니다</b>. 가슴압박 중이며 AED 가져오고 있습니다. 정문에서 안내하겠습니다."</div>
+        </div>
+        <p style="font-size:11px;color:var(--sub);text-align:center">※ 공식 응급처치 지침 기반 초기대응 안내 (진단·처방 아님)</p>
+      </section>
+
+      <!-- HAZARD -->
+      <section class="page" id="p-hazard">
+        <button class="btn b-navy" style="margin-bottom:12px" onclick="toast('📷 사진 촬영 → 위치·유형 선택 → 담당자 자동 전달')">＋ 📷 위험요소 신고</button>
+        <div class="chips"><span class="chip on">전체 7</span><span class="chip">접수 2</span><span class="chip">조치중 2</span><span class="chip">완료 3</span></div>
+        <div class="card">
+          <div class="row"><div class="photo">🚧</div><div class="m"><b>후문 펜스 파손</b><small>12/13 · 위험도 높음 · 시설담당 배정</small></div><span class="tag t-org">조치중</span></div>
+          <div class="row"><div class="photo">🪜</div><div class="m"><b>본관 서측 계단 미끄럼</b><small>12/14 · 결빙 우려 · 미끄럼방지 요청</small></div><span class="tag t-red">접수</span></div>
+          <div class="row"><div class="photo">🚪</div><div class="m"><b>비상구 앞 적치물</b><small>12/15 · 체육관 2층</small></div><span class="tag t-red">접수</span></div>
+          <div class="row"><div class="photo">💡</div><div class="m"><b>통학로 가로등 고장</b><small>12/09 · 구청 민원 접수</small></div><span class="tag t-org">조치중</span></div>
+          <div class="row"><div class="photo">🛝</div><div class="m"><b>놀이터 그네 체인 마모</b><small>12/02 → 12/06 교체 완료</small></div><span class="tag t-grn">완료</span></div>
+        </div>
+      </section>
+
+      <!-- LOG -->
+      <section class="page" id="p-log">
+        <div class="card" style="text-align:center">
+          <div class="mic" onclick="toast('🎙️ [가상] 녹음 → AI가 육하원칙으로 정리합니다')">🎙️</div>
+          <p style="font-size:12px;color:var(--sub)">눌러서 말하기 — 특이사항을 그냥 말로 하세요</p>
+        </div>
+        <div class="card"><h3>🗣️ 음성 원문</h3>
+          <div class="quote">"아까 열 시 오 분쯤에 체육관 뒤에서 중학생으로 보이는 남자 두 명이 담배 피우고 있어서 학교 밖으로 내보냈고, 교감선생님께 보고했어요. 담 넘어온 것 같아요."</div>
+        </div>
+        <div class="card"><h3>🤖 AI 정리 결과 <small>수정 가능</small></h3>
+          <table class="w5">
+            <tr><td>일시</td><td>2026.12.15(화) 10:05경</td></tr>
+            <tr><td>장소</td><td>체육관 뒤편 (순찰 사각지대)</td></tr>
+            <tr><td>대상</td><td>외부 청소년 2명 (중학생 추정, 남)</td></tr>
+            <tr><td>경위</td><td>담장을 넘어 무단 출입 후 흡연</td></tr>
+            <tr><td>조치</td><td>교외 퇴거 조치, 교감 보고</td></tr>
+            <tr><td>후속</td><td><span class="tag t-org">제안</span> 체육관 뒤 순찰 강화 · 담장 보완 검토</td></tr>
+          </table>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn b-line" onclick="toast('📄 일일 근무일지 PDF 생성')">PDF 저장</button>
+            <button class="btn b-navy" onclick="toast('🔁 인수인계 항목으로 등록됨')">인수인계 등록</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISIT -->
+      <section class="page" id="p-visit">
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <button class="btn b-navy" onclick="toast('🪪 방문증 QR 발급 (가상)')">＋ 방문 등록</button>
+          <button class="btn b-line" onclick="toast('📷 방문증 QR 스캔 → 퇴실 처리')">퇴실 스캔</button>
+        </div>
+        <div class="card"><h3>현재 교내 방문객 <small>2명 체류 중</small></h3>
+          <div class="row"><span class="tag t-blu">체류</span><div class="m">학부모 (3-2 상담)<small>09:30 입실 · 방문증 #014</small></div></div>
+          <div class="row"><span class="tag t-blu">체류</span><div class="m">급식 납품업체<small>08:10 입실 · 차량 12가3456</small></div><span class="tag t-red">2h↑</span></div>
+        </div>
+        <div class="card"><h3>오늘 퇴실 완료</h3>
+          <div class="row"><span class="tag t-gry">퇴실</span><div class="m">택배 기사<small>08:20 ~ 08:24</small></div></div>
+          <div class="row"><span class="tag t-gry">퇴실</span><div class="m">교육청 장학사<small>08:40 ~ 09:15</small></div></div>
+        </div>
+        <p style="font-size:11px;color:var(--sub);text-align:center">※ 개인정보 최소수집 · 보관기간 경과 시 자동 파기</p>
+      </section>
+
+      <!-- HANDOVER -->
+      <section class="page" id="p-handover">
+        <div class="card"><h3>📌 다음 근무자에게 <small>주간 → 야간</small></h3>
+          <div class="row"><span class="tag t-red">중요</span><div class="m">후문 펜스 파손 — 임시 차단 테이프 설치<small>야간 순찰 시 확인 필요</small></div></div>
+          <div class="row"><span class="tag t-org">주의</span><div class="m">체육관 뒤 외부 청소년 출입 (오늘 10:05)<small>하교 후 재출입 가능성</small></div></div>
+          <div class="row"><span class="tag t-blu">공지</span><div class="m">12/16 학부모 공개수업 — 방문객 다수 예상<small>정문 방문객 등록대 09:00 설치</small></div></div>
+        </div>
+        <div class="card"><h3>✅ 미해결 업무</h3>
+          <div class="row"><input type="checkbox"><div class="m">본관 서측 계단 미끄럼방지 매트 요청 확인</div></div>
+          <div class="row"><input type="checkbox"><div class="m">분실물 (파란 우산) 교무실 인계</div></div>
+        </div>
+        <button class="btn b-navy" onclick="toast('🔁 인수인계 전송 · 야간 보안관 확인 대기')">인수인계 확인 요청</button>
+      </section>
+
+      <!-- STATS -->
+      <section class="page" id="p-stats">
+        <div class="chips"><span class="chip">주간</span><span class="chip on">월간</span><span class="chip">학기</span></div>
+        <div class="card"><h3>시간대별 사건·특이사항 <small>12월</small></h3>
+          <div class="bars">
+            <div style="height:70%"><em>14</em><span>등교</span></div>
+            <div style="height:25%"><em>5</em><span>오전</span></div>
+            <div style="height:55%"><em>11</em><span>점심</span></div>
+            <div style="height:30%"><em>6</em><span>오후</span></div>
+            <div style="height:90%;background:var(--red)"><em>18</em><span>하교</span></div>
+            <div style="height:40%"><em>8</em><span>야간</span></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:22px"><h3>장소별 위험 빈도</h3>
+          <div class="hbar"><span class="lb">후문</span><div class="tr"><div style="width:88%"></div></div><b>11</b></div>
+          <div class="hbar"><span class="lb">체육관 뒤</span><div class="tr"><div style="width:72%"></div></div><b>9</b></div>
+          <div class="hbar"><span class="lb">정문 앞 도로</span><div class="tr"><div style="width:48%"></div></div><b>6</b></div>
+          <div class="hbar"><span class="lb">운동장</span><div class="tr"><div style="width:24%"></div></div><b>3</b></div>
+        </div>
+        <div class="card"><h3>💡 AI 제안</h3>
+          <div class="quote">하교 시간대(15~16시) <b>후문</b> 사건이 집중됩니다. 이 시간 후문 고정 배치와 CCTV 보강을 학교에 건의하는 것을 권장합니다.</div>
+        </div>
+      </section>
+
+    </div>
+    <div class="tabbar">
+      <div class="on" data-p="home" onclick="go('home')"><b>🏠</b>홈</div>
+      <div data-p="patrol" onclick="go('patrol')"><b>📍</b>순찰</div>
+      <div data-p="manual" onclick="go('manual')"><b>📘</b>매뉴얼</div>
+      <div data-p="log" onclick="go('log')"><b>🎙️</b>일지</div>
+      <div data-p="stats" onclick="go('stats')"><b>📊</b>통계</div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+
+  <!-- ================= SIDE ================= -->
+  <div class="side">
+    <div class="box">
+      <h2>무엇을 하는 앱인가</h2>
+      <p>학교보안관이 하루 근무 중 마주치는 <b>모든 상황(예방 → 대응 → 기록 → 인계)</b>을 한 앱에서 처리하는 통합 안전관리 웹앱입니다. 설치 없이 스마트폰 브라우저로 열고 홈 화면에 추가해 앱처럼 씁니다(PWA).</p>
+    </div>
+
+    <div class="box">
+      <h2>9개 기능 모듈 <span style="font-size:12px;color:var(--sub);font-weight:400">— 누르면 왼쪽 화면 이동</span></h2>
+      <div class="mods" id="mods">
+        <div data-p="alert"><b>🚨 긴급 위기 알림</b><span>기존 학교안심ON 통합. 상황·위치 선택 후 관계자 일괄 전파, 수신 확인</span></div>
+        <div data-p="patrol"><b>📍 스마트 순찰</b><span>지점별 QR 스캔으로 시간 자동 기록, 미점검 지점·이상 사진 관리</span></div>
+        <div data-p="manual"><b>📘 상황별 대응 매뉴얼</b><span>침입·실종·학폭·화재·지진 등 단계별 체크리스트, 바로 연락</span></div>
+        <div data-p="first"><b>🚑 응급환자 대응</b><span>증상별 초기대응, AED 위치, 119 신고 문구 자동 작성</span></div>
+        <div data-p="hazard"><b>⚠️ 위험시설 개선관리</b><span>사진 신고 → 담당 배정 → 조치 완료까지 추적</span></div>
+        <div data-p="log"><b>🎙️ AI 음성 근무일지</b><span>말하면 육하원칙 보고서로 정리, PDF·인수인계 연동</span></div>
+        <div data-p="visit"><b>🪪 방문객 출입관리</b><span>방문 목적·입퇴실 기록, 장시간 체류 알림</span></div>
+        <div data-p="handover"><b>🔁 근무 인수인계</b><span>특이사항·미해결 업무를 다음 근무자에게 확인 요청</span></div>
+        <div data-p="stats"><b>📊 안전 통계</b><span>시간대·장소별 분석으로 순찰 동선과 시설 개선 근거 제시</span></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>기능들이 서로 연결됩니다</h2>
+      <ul>
+        <li>순찰 중 이상 발견 → <b>위험시설 신고</b>로 바로 등록</li>
+        <li>매뉴얼 대응 완료 → <b>근무일지</b>에 자동 기록</li>
+        <li>근무일지 특이사항 → <b>인수인계</b>로 다음 근무자에게 전달</li>
+        <li>쌓인 기록 → <b>통계</b>로 "어디가, 언제 위험한지" 데이터로 보고</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>면접 어필 포인트</h2>
+      <ul>
+        <li><b>현장 경험 × 기술</b> — 경찰 현장 대응 경험을 학교 상황에 맞춘 매뉴얼과 흐름으로 설계</li>
+        <li><b>사고 예방형 보안관</b> — 순찰·위험시설·통계로 사고 나기 전에 찾아냄</li>
+        <li><b>행정 부담 감소</b> — 수기 일지·순찰표를 음성·QR로 대체, 보고서 자동 생성</li>
+        <li><b>책임 있는 기록</b> — 언제·어디서·무엇을 했는지 남아 학교와 보안관 모두를 보호</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>개발 순서 (제안)</h2>
+      <div class="phase"><span class="d">1단계</span>공통 틀(홈·로그인·PWA) + 기존 위기알림 이식</div>
+      <div class="phase"><span class="d">2단계</span>대응 매뉴얼 · 응급대응 (AI 없이 구현, 오프라인 동작)</div>
+      <div class="phase"><span class="d">3단계</span>위험시설 개선관리 · 방문객 관리</div>
+      <div class="phase"><span class="d">4단계</span>QR 스마트 순찰 · 인수인계</div>
+      <div class="phase"><span class="d">5단계</span>AI 음성 근무일지 · 안전 통계</div>
+      <p class="note" style="margin-top:12px">⚠️ 면접 시연은 <b>가상 학교·가상 데이터</b>로 합니다. 실제 학교 도입 시에는 학교 승인, 개인정보 보호(방문객·학생 정보 최소 수집), 교육청 안전 지침 검토가 필요합니다.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const titles={home:'학교안심ON PRO',alert:'긴급 위기 알림',patrol:'스마트 순찰',manual:'상황별 대응 매뉴얼',first:'응급환자 대응',hazard:'위험시설 개선관리',log:'AI 음성 근무일지',visit:'방문객 출입관리',handover:'근무 인수인계',stats:'안전 통계'};
+function go(p){
+  document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='p-'+p));
+  document.querySelectorAll('.tabbar div').forEach(e=>e.classList.toggle('on',e.dataset.p===p));
+  document.querySelectorAll('#mods div').forEach(e=>e.classList.toggle('on',e.dataset.p===p));
+  document.getElementById('title').textContent=titles[p];
+  document.getElementById('back').style.display=p==='home'?'none':'inline';
+  document.getElementById('who').style.display=p==='home'?'block':'none';
+  document.getElementById('body').scrollTop=0;
+}
+document.querySelectorAll('#mods div').forEach(d=>d.onclick=()=>go(d.dataset.p));
+document.querySelectorAll('.chips').forEach(g=>g.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on')}));
+document.querySelectorAll('#steps .step input').forEach(i=>i.onchange=()=>i.closest('.step').classList.toggle('done',i.checked));
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+</script>
+</body>
+</html>
