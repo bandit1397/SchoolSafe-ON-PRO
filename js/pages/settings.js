@@ -21,7 +21,7 @@ App.pages.settings = {
         ${f('school', '학교명', '예: 가온초등학교')}${f('address', '주소 (119 신고 문구에 사용)', '예: OO시 OO구 가온로 12')}
         ${f('schoolPhone', '학교 대표전화', '', 'tel')}${f('guard', '보안관 이름', '예: 김OO')}${f('guardPhone', '보안관 연락처', '', 'tel')}
         <label class="f">근무 형태</label><select class="inp" data-set="shift">${['주간', '야간', '격일'].map(o => `<option ${st.shift === o ? 'selected' : ''}>${o}</option>`).join('')}</select>
-        ${f('legacyAlertUrl', '기존 학교안심ON 주소 (선택)', 'https://...', 'url')}
+        ${f('legacyAlertUrl', '학교안심ON 앱 주소 (위기 알림 화면에 연결 · 비우면 숨김)', 'https://...', 'url')}
         ${f('retentionDays', '방문객 기록 보관일', '30', 'number')}
       </div>
       ${listEditor('contacts', '📞 비상연락망', [{ k: 'name', ph: '이름/직책' }, { k: 'phone', ph: '전화', type: 'tel' }, { k: 'role', type: 'select', opts: ['관리자', '교직원', '외부'], w: '86px' }], x => `<span class="ttl">${esc(x.name)}</span><small>${esc(x.role)} · ${esc(x.phone)}</small>`)}

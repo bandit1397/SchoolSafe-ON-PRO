@@ -6,8 +6,9 @@ App.pages.alert = {
     const s = Store.state;
     const pre = params.situation || App.ALERT_SITUATIONS[0].k;
     const places = App.places();
-    const legacy = s.settings.legacyAlertUrl ? `<a class="btn b-line block mt8" href="${esc(s.settings.legacyAlertUrl)}" target="_blank" rel="noopener">📲 기존 학교안심ON 앱 열기</a>` : '';
+    const legacy = /^https?:\/\//i.test(s.settings.legacyAlertUrl || '') ? `<a class="btn b-navy block mb8" id="legacyBtn" href="${esc(s.settings.legacyAlertUrl)}" target="_blank" rel="noopener">📲 학교안심ON으로 위기 알림 보내기</a>` : '';
     return `
+      ${legacy}
       <div class="card">
         <h3>① 상황</h3>
         <div class="chips" id="sit">${App.ALERT_SITUATIONS.map(a => `<span class="chip red ${a.k === pre ? 'on' : ''}" data-v="${esc(a.k)}">${a.icon} ${esc(a.k)}</span>`).join('')}</div>
@@ -28,7 +29,6 @@ App.pages.alert = {
         <button class="btn b-line" id="shareBtn">💬 메신저로 공유</button>
         <a class="btn b-line" id="callBtn" href="tel:112">📞 112</a>
       </div>
-      ${legacy}
       <div class="info mt12">문자는 휴대폰 기본 문자앱이 열린 상태로 준비됩니다. <b>전송 버튼만 누르면</b> 됩니다. 보낸 시각은 근무일지에 자동 기록되고, 상단에 상황 배너가 표시됩니다.</div>`;
   },
   mount(el) {
@@ -62,6 +62,8 @@ App.pages.alert = {
     };
     $('#shareBtn', el).onclick = async () => { if (await App.share('긴급 알림', msgEl.value)) record('메신저 공유'); };
     $('#callBtn', el).addEventListener('click', () => record(`${sit().call} 신고 전화`));
+    const lb = $('#legacyBtn', el);
+    if (lb) lb.addEventListener('click', () => record('학교안심ON 앱으로 알림'));
   }
 };
 App.route('/alert', App.pages.alert);

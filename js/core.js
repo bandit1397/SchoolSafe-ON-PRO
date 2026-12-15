@@ -31,12 +31,13 @@ const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
 
 /* ---------- 저장소 (localStorage) ---------- */
 const STORE_KEY = 'ssp.v1';
+const LEGACY_ALERT_URL = 'https://schoolsafe-on-twy1b.web.app';
 const blankState = () => ({
-  version: 1,
+  version: 2,
   initialized: false,
   settings: {
     school: '', address: '', schoolPhone: '', guard: '', guardPhone: '', shift: '주간',
-    retentionDays: 30, legacyAlertUrl: '', aiProvider: 'local'
+    retentionDays: 30, legacyAlertUrl: LEGACY_ALERT_URL, aiProvider: 'local'
   },
   contacts: [], checkpoints: [], aeds: [], schedule: [],
   rounds: [], logs: [], hazards: [], visitors: [], handovers: [], responses: [],
@@ -50,6 +51,8 @@ const Store = App.Store = {
       const raw = localStorage.getItem(STORE_KEY);
       if (raw) S = Object.assign(blankState(), JSON.parse(raw));
       S.settings = Object.assign(blankState().settings, S.settings);
+      /* v1 → v2: 기존 학교안심ON 앱 주소를 기본으로 연결 (설정에서 지우면 그대로 유지) */
+      if ((S.version || 1) < 2) { if (!S.settings.legacyAlertUrl) S.settings.legacyAlertUrl = LEGACY_ALERT_URL; S.version = 2; }
     } catch (e) { console.error(e); }
     return S;
   },

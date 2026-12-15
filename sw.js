@@ -1,5 +1,5 @@
 /* 오프라인 동작용 서비스워커 — 앱 파일을 캐시 */
-const CACHE = 'ssp-v3';
+const CACHE = 'ssp-v4';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'css/app.css',
   'vendor/qrcode.js', 'vendor/jsQR.js',
